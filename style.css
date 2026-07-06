@@ -1,0 +1,44 @@
+:root {
+    --neon-mint: #00ffaa;
+    --liquid-gold: #e2b659;
+    --glass-bg: rgba(30, 41, 59, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.06);
+}
+
+body {
+    background: radial-gradient(circle at top right, #0f172a 0%, #020617 100%);
+}
+
+.premium-gradient-header {
+    background: linear-gradient(135deg, #064e3b 0%, #022c22 50%, #0f172a 100%);
+    border-bottom: 1px solid rgba(0, 255, 170, 0.15);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+}
+
+.neon-glow-btn {
+    background: linear-gradient(135deg, #00ffaa 0%, #009966 100%);
+    box-shadow: 0 4px 20px rgba(0, 255, 170, 0.25);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.neon-glow-btn:hover {
+    box-shadow: 0 6px 25px rgba(0, 255, 170, 0.45);
+}
+
+#dashboard-screen.hidden, #view-scan.hidden, #view-metrics.hidden, #signup-screen.hidden {
+    display: none !important;
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(226, 182, 89, 0.2);
+    border-radius: 10px;
+}

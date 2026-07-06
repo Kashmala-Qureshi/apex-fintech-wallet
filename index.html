@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApnaPaisa Exclusive - Premium Wallet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans min-h-screen flex flex-col justify-center text-slate-100 antialiased p-0 sm:p-4">
+
+    <div id="custom-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 max-w-xs w-full px-4 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 text-xs font-bold border backdrop-blur-md">
+        <span id="toast-icon" class="text-base"></span>
+        <p id="toast-message" class="text-white flex-1"></p>
+    </div>
+
+    <div id="login-screen" class="max-w-md w-full mx-auto my-auto p-8 glass-card rounded-none sm:rounded-[2rem] shadow-2xl space-y-5 min-h-screen sm:min-h-0 flex flex-col justify-center sm:block z-10">
+        <div class="text-center">
+            <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-2xl mx-auto flex items-center justify-center text-slate-950 text-2xl font-black shadow-lg mb-4 tracking-tighter">AP</div>
+            <h1 class="text-3xl font-black tracking-tight text-white">Apna<span style="color: var(--neon-mint)">Paisa</span></h1>
+            <p class="text-slate-400 text-xs mt-1 tracking-wide uppercase">Next-Gen FinTech Framework</p>
+        </div>
+
+        <div class="space-y-4 pt-2">
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Mobile Number (11 Digits)</label>
+                <input id="login-phone" type="text" maxlength="11" placeholder="e.g., 03001234567" class="w-full px-4 py-3.5 bg-slate-950/60 rounded-xl border border-slate-800 text-white focus:outline-none focus:border-emerald-400 transition text-sm">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">5-Digit Secure PIN</label>
+                <input id="login-pin" type="password" placeholder="•••••" maxlength="5" class="w-full px-4 py-3.5 bg-slate-950/60 rounded-xl border border-slate-800 text-white focus:outline-none focus:border-emerald-400 transition tracking-widest text-center text-lg">
+            </div>
+            <button onclick="handleLogin()" class="w-full py-4 neon-glow-btn text-slate-950 font-black rounded-xl transition transform active:scale-95 uppercase text-xs tracking-wider mt-1">
+                Authorize Session <i class="fa-solid fa-fingerprint ml-2 text-sm"></i>
+            </button>
+        </div>
+
+        <p class="text-center text-xs text-slate-400 mt-2">
+            Don't have an account? <a href="#" onclick="toggleAuthScreens('signup')" class="text-emerald-400 font-bold hover:underline">Create Account</a>
+        </p>
+
+        <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80 text-center text-[11px] text-slate-400 mt-2">
+            <span style="color: var(--liquid-gold)" class="font-bold">Demo Account Vault:</span> 03001234567 | PIN: 11223
+        </div>
+    </div>
+
+    <div id="signup-screen" class="hidden max-w-md w-full mx-auto my-auto p-8 glass-card rounded-none sm:rounded-[2rem] shadow-2xl space-y-5 min-h-screen sm:min-h-0 flex flex-col justify-center sm:block z-10">
+        <div class="text-center">
+            <h1 class="text-2xl font-black tracking-tight text-white">Join <span style="color: var(--neon-mint)">ApnaPaisa</span></h1>
+            <p class="text-slate-400 text-xs mt-1 tracking-wide uppercase">Open a Free Secure Sandbox Account</p>
+        </div>
+
+        <div class="space-y-4 pt-2">
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Full Name</label>
+                <input id="signup-name" type="text" placeholder="Your Name" class="w-full px-4 py-3 bg-slate-950/60 rounded-xl border border-slate-800 text-white focus:outline-none focus:border-emerald-400 transition text-sm">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Mobile Number (11 Digits)</label>
+                <input id="signup-phone" type="text" maxlength="11" placeholder="e.g., 03123456789" class="w-full px-4 py-3 bg-slate-950/60 rounded-xl border border-slate-800 text-white focus:outline-none focus:border-emerald-400 transition text-sm">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Set 5-Digit PIN</label>
+                <input id="signup-pin" type="password" placeholder="•••••" maxlength="5" class="w-full px-4 py-3 bg-slate-950/60 rounded-xl border border-slate-800 text-white focus:outline-none focus:border-emerald-400 transition tracking-widest text-center text-base">
+            </div>
+            <button onclick="handleSignUp()" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black rounded-xl transition transform active:scale-95 uppercase text-xs tracking-wider mt-1">
+                Register & Initialize Account <i class="fa-solid fa-user-plus ml-2 text-sm"></i>
+            </button>
+        </div>
+
+        <p class="text-center text-xs text-slate-400 mt-2">
+            Already have an account? <a href="#" onclick="toggleAuthScreens('login')" class="text-emerald-400 font-bold hover:underline">Log In</a>
+        </p>
+    </div>
+
+     <div id="dashboard-screen" class="hidden w-full max-w-md mx-auto bg-[#070b12] min-h-screen sm:min-h-[85vh] sm:rounded-[2.5rem] shadow-2xl flex flex-col justify-between border-none sm:border-slate-900 overflow-hidden relative z-20"></div>       
+        <div class="premium-gradient-header p-6 text-white rounded-b-[2.8rem] shadow-xl relative shrink-0">
+            <div class="flex justify-between items-center mb-5 relative z-10">
+                <div class="flex items-center space-x-3">
+                    <div class="w-11 h-11 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl flex items-center justify-center font-black text-lg text-slate-950 border border-amber-300/20" id="user-avatar">K</div>
+                    <div>
+                        <h3 class="font-bold text-sm tracking-wide text-white" id="user-name">Kashmala</h3>
+                        <p class="text-xs text-slate-400" id="user-phone">03xxxxxxxxx</p>
+                    </div>
+                </div>
+                <button onclick="handleLogout()" class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800 hover:border-red-500/50 text-slate-400 hover:text-red-400 transition" title="Disconnect Session">
+                    <i class="fa-solid fa-power-off text-xs"></i>
+                </button>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl shadow-xl flex justify-between items-center mt-2 relative z-10">
+                <div>
+                    <span class="text-[9px] text-slate-400 font-bold uppercase tracking-widest block">Liquid Balance</span>
+                    <h2 class="text-2xl font-black tracking-tight mt-1 text-white" id="user-balance">Rs. 0.00</h2>
+                </div>
+                <span class="bg-amber-400/10 text-amber-400 text-[9px] px-3 py-1.5 rounded-lg font-black border border-amber-400/20 uppercase tracking-wider flex items-center">
+                    <i class="fa-solid fa-crown mr-1.5 text-xs"></i> Diamond
+                </span>
+            </div>
+        </div>
+
+        <div id="view-dashboard" class="view-panel p-5 flex-1 space-y-6 overflow-y-auto max-h-[calc(100vh-230px)] sm:max-h-[52vh]">
+            
+            <div>
+                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Core Node Transfers</h4>
+                <div class="grid grid-cols-3 gap-3">
+                    <div onclick="openActionModal('Send Money', 'Receiver Mobile No.', 'phone')" class="glass-card p-4 rounded-2xl text-center border border-slate-800/80 hover:border-emerald-400/50 transition cursor-pointer group">
+                        <i class="fa-solid fa-share-nodes text-xl text-emerald-400 mb-2 block group-hover:scale-110 transition"></i>
+                        <span class="text-xs font-semibold text-slate-300 block">Send Cash</span>
+                    </div>
+                    <div onclick="openActionModal('Mobile Load', 'Mobile Number', 'phone')" class="glass-card p-4 rounded-2xl text-center border border-slate-800/80 hover:border-emerald-400/50 transition cursor-pointer group">
+                        <i class="fa-solid fa-sim-card text-xl text-amber-400 mb-2 block group-hover:scale-110 transition"></i>
+                        <span class="text-xs font-semibold text-slate-300 block">Airtime</span>
+                    </div>
+                    <div onclick="openActionModal('Challan Payment', 'Challan ID (Numeric)', 'numeric')" class="glass-card p-4 rounded-2xl text-center border border-slate-800/80 hover:border-emerald-400/50 transition cursor-pointer group">
+                        <i class="fa-solid fa-receipt text-xl text-sky-400 mb-2 block group-hover:scale-110 transition"></i>
+                        <span class="text-xs font-semibold text-slate-300 block">Quick Bill</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center space-x-2 mb-3">
+                    <i class="fa-solid fa-building-columns text-emerald-400 text-xs"></i>
+                    <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Sindh Sovereign Portal</h4>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div onclick="openActionModal('Sindh Vehicle Tax', 'Vehicle Number (e.g. ABC-123)', 'alphanumeric')" class="glass-card p-4 rounded-2xl hover:border-emerald-500/40 transition cursor-pointer flex items-center space-x-3">
+                        <div class="w-9 h-9 bg-emerald-950/60 rounded-xl flex items-center justify-center border border-emerald-800/50"><i class="fa-solid fa-car text-emerald-400 text-sm"></i></div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-200">Excise & Tax</p>
+                            <p class="text-[9px] text-slate-500">Vehicle Tokens</p>
+                        </div>
+                    </div>
+                    <div onclick="openActionModal('SRB Tax Deposit', 'NTN Number (e.g. 1234567-8)', 'ntn')" class="glass-card p-4 rounded-2xl hover:border-emerald-500/40 transition cursor-pointer flex items-center space-x-3">
+                        <div class="w-9 h-9 bg-emerald-950/60 rounded-xl flex items-center justify-center border border-emerald-800/50"><i class="fa-solid fa-landmark text-emerald-400 text-sm"></i></div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-200">SRB Taxes</p>
+                            <p class="text-[9px] text-slate-500">Corporate Duty</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center space-x-2 mb-3">
+                    <i class="fa-solid fa-graduation-cap text-amber-400 text-xs"></i>
+                    <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Academic Clearance</h4>
+                </div>
+                <div class="space-y-2">
+                    <div onclick="openActionModal('University of Sindh Fee', 'Enrollment / Challan No. (Numeric)', 'numeric')" class="glass-card p-3.5 rounded-xl hover:border-amber-500/30 transition cursor-pointer flex justify-between items-center">
+                        <div class="flex items-center space-x-3">
+                            <div style="color: var(--liquid-gold)" class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center font-black text-xs border border-amber-500/20">UoS</div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-200">University of Sindh, Jamshoro</p>
+                                <p class="text-[9px] text-slate-500">Institutional Challan Remittance</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-angle-right text-[11px] text-slate-600"></i>
+                    </div>
+                    <div onclick="openActionModal('Mehran UET Fee', 'Challan ID / Roll Number (Numeric)', 'numeric')" class="glass-card p-3.5 rounded-xl hover:border-amber-500/30 transition cursor-pointer flex justify-between items-center">
+                        <div class="flex items-center space-x-3">
+                            <div style="color: var(--liquid-gold)" class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center font-black text-xs border border-amber-500/20">MU</div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-200">Mehran UET (MUET)</p>
+                                <p class="text-[9px] text-slate-500">Academic & Semester processing</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-angle-right text-[11px] text-slate-600"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex justify-between items-center mb-3">
+                    <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Sovereign Audit Ledger</h4>
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#00ffaa]"></span>
+                </div>
+                <div id="transaction-logs" class="space-y-2.5 max-h-48 overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+
+        <div id="view-scan" class="view-panel p-5 hidden flex-1 flex flex-col justify-center items-center space-y-6 text-center">
+            <h4 class="text-[11px] font-bold tracking-widest text-slate-400 uppercase">Sovereign QR Matrix Scanner</h4>
+            <div class="w-60 h-64 border-2 border-dashed border-emerald-400/40 rounded-3xl relative p-4 bg-slate-950/50 flex flex-col justify-center items-center overflow-hidden shadow-2xl mx-auto">
+                <i class="fa-solid fa-qrcode text-6xl text-emerald-400 opacity-90 animate-pulse"></i>
+                <div class="absolute top-0 left-0 right-0 h-[2px] bg-emerald-400 shadow-[0_0_15px_#00ffaa] animate-bounce mt-16"></div>
+                <p class="text-[10px] font-mono mt-6 text-slate-500">Syncing Lens Capture Node...</p>
+            </div>
+            <button onclick="simulateQRScan()" class="px-6 py-3 bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20 rounded-xl text-xs uppercase tracking-wider hover:bg-emerald-500/20 active:scale-95 transition">Trigger Mock Scan</button>
+        </div>
+
+        <div id="view-metrics" class="view-panel p-5 hidden flex-1 space-y-4 overflow-y-auto max-h-[calc(100vh-230px)] sm:max-h-[52vh]">
+            <div class="flex justify-between items-center">
+                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Analytics Overviews</h4>
+                <button onclick="handleClearHistory()" class="text-[10px] px-2.5 py-1 rounded-lg bg-red-950/20 border border-red-900/30 hover:bg-red-900/30 text-red-400 transition font-bold uppercase tracking-wider"><i class="fa-solid fa-eraser mr-1.5"></i>Clear History</button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+                <div class="glass-card p-4 rounded-2xl">
+                    <span class="text-[9px] text-slate-400 font-bold uppercase tracking-wider block">Total Expenditure</span>
+                    <p id="metrics-total-expense" class="text-base font-black text-rose-400 mt-1">Rs. 0.00</p>
+                </div>
+                <div class="glass-card p-4 rounded-2xl">
+                    <span class="text-[9px] text-slate-400 font-bold uppercase tracking-wider block">Total Actions</span>
+                    <p id="metrics-total-count" class="text-base font-black text-emerald-400 mt-1">0 Nodes</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-2xl">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 block">Liquidity Variance Chart</span>
+                <div class="w-full h-40">
+                    <canvas id="metricsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-slate-900 p-4 bg-slate-950/80 backdrop-blur-lg flex justify-around text-center text-slate-500 text-[10px] font-bold tracking-wider rounded-t-3xl shrink-0">
+            <div id="tab-dashboard" onclick="switchView('dashboard')" class="cursor-pointer text-cyan-400 transition"><i class="fa-solid fa-grip text-lg mb-1 block"></i>DASHBOARD</div>
+            <div id="tab-scan" onclick="switchView('scan')" class="cursor-pointer hover:text-slate-300 transition"><i class="fa-solid fa-expand text-lg mb-1 block"></i>SCAN</div>
+            <div id="tab-metrics" onclick="switchView('metrics')" class="cursor-pointer hover:text-slate-300 transition"><i class="fa-solid fa-chart-line text-lg mb-1 block"></i>METRICS</div>
+        </div>
+    </div>
+
+    <div id="action-modal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 w-full max-w-sm rounded-[2rem] p-6 border border-slate-800 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 id="modal-title" class="font-bold text-sm tracking-wide text-white">Gateway Action</h3>
+                <button onclick="closeActionModal()" class="text-slate-500 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label id="input-label-text" class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Details</label>
+                    <input id="modal-target" type="text" class="w-full px-3 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none focus:border-emerald-400 text-sm transition">
+                </div>
+                <div>
+                    <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Amount (PKR)</label>
+                    <input id="modal-amount" type="number" placeholder="0.00" class="w-full px-3 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none focus:border-emerald-400 text-sm transition">
+                </div>
+            </div>
+            <button onclick="executeTransaction()" class="w-full py-3.5 neon-glow-btn text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider mt-2 transition active:scale-95">Commit Transaction</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
